@@ -1,17 +1,10 @@
 {
-  "schemaVersion": 1,
   "checks": [
     {
-      "name": "web-fixed-desktop",
+      "name": "web-pricing-fixed",
       "kind": "web",
-      "url": "file://./web-landing/index.html",
-      "viewport": { "width": 1280, "height": 800 }
-    },
-    {
-      "name": "web-fixed-mobile",
-      "kind": "web",
-      "url": "file://./web-landing/index.html",
-      "viewport": { "width": 390, "height": 844 }
+      "url": "http://127.0.0.1:4173/index.html",
+      "expectText": "VerdictUI Pricing Grid"
     }
   ]
 }

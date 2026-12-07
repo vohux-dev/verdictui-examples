@@ -10,12 +10,15 @@ Runnable **SwiftUI**, **Headless AppKit (`NSViewController`)**, and **Web DOM** 
 | :--- | :--- | :--- | :--- |
 | **SwiftUI Paywall Sheet** | [`swiftui-paywall/`](swiftui-paywall/PaywallScenarios.swift) | `sibling-overlap` (`2.8pt` button overlap) & `tap-target` (`36x32pt`) | `PASS` (`44pt` vertical spacing & hit targets) |
 | **Headless AppKit Settings** | [`appkit-settings/`](appkit-settings/SettingsViewController.swift) | `low-contrast` (`2.2:1` caption) & `truncation` | `PASS` (`4.8:1` contrast & wrapping label) |
-| **Web Pricing & Drawer** | [`web-landing/`](web-landing/index.html) | `tap-target` (`36x36px`) & offscreen focusable drawer (`bug.html`) | `PASS` (`min-height: 44px`, `hidden` closed drawer) |
+| **Web Pricing & Drawer** | [`web-landing/`](web-landing/index.html) | `sibling-overlap`, `content-overlap` & `tap-target` (`10x10pt` in [`bug.html`](web-landing/bug.html)) | `PASS` (`min-height: 44px`, `hidden` closed drawer) |
 
 ## Quickstart
 
-1. Install VerdictUI (`v1.4.1`) from [vohux.com/verdictui](https://vohux.com/verdictui) and start your 15-day no-card trial:
-   `verdictui licence trial`
-2. Run all declared checks locally:
-   `verdictui check`
-3. See [`.github/workflows/verdictui.yml`](.github/workflows/verdictui.yml) for sticky PR comment integration (`post-pr-comment: 'true'`).
+1. Install VerdictUI (`v1.4.2+`) from [vohux.com/verdictui](https://vohux.com/verdictui) and start your 15-day free trial (`verdictui licence trial` or `verdictui licence activate -`).
+2. Serve `web-landing/` locally and run declared project checks (`exit 0` `PASS`):
+   ```bash
+   python3 -m http.server 4173 --bind 127.0.0.1 --directory web-landing &
+   verdictui check --pretty
+   ```
+3. Run `verdictui web verify "file://$PWD/web-landing/bug.html" --pretty` to inspect the deterministic `FAIL` (`exit 1`) findings (`tap-target`, `sibling-overlap`, `content-overlap`).
+4. See [`.github/workflows/verdictui.yml`](.github/workflows/verdictui.yml) for sticky PR comment integration (`post-pr-comment: 'true'`).
