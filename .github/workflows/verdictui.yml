@@ -15,6 +15,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Start Local Static Fixture Server
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory web-landing >/tmp/web-landing.log 2>&1 &
+          for i in $(seq 1 20); do
+            curl -fsS http://127.0.0.1:4173/index.html >/dev/null && break
+            sleep 0.2
+          done
+
       - name: Verify Declared Surfaces with VerdictUI
         uses: vohux-dev/verdictui-action@v1
         with:
