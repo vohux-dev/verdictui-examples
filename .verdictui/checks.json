@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "checks": [
+    {
+      "name": "web-fixed-desktop",
+      "kind": "web",
+      "url": "file://./web-landing/index.html",
+      "viewport": { "width": 1280, "height": 800 }
+    },
+    {
+      "name": "web-fixed-mobile",
+      "kind": "web",
+      "url": "file://./web-landing/index.html",
+      "viewport": { "width": 390, "height": 844 }
+    }
+  ]
+}

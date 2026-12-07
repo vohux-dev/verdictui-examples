@@ -1,0 +1,24 @@
+name: VerdictUI Showcase Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  verdictui:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify Declared Surfaces with VerdictUI
+        uses: vohux-dev/verdictui-action@v1
+        with:
+          licence-key: ${{ secrets.VERDICTUI_LICENSE_KEY }}
+          args: check
+          post-pr-comment: 'true'
+          comment-title: 'VerdictUI Showcase Verification'
