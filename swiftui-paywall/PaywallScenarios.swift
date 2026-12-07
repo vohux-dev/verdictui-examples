@@ -11,9 +11,10 @@ public struct PaywallCardView: View {
         VStack(alignment: .leading, spacing: brokenLayout ? -3 : 12) {
             Text("Start 15-Day Free Trial")
                 .font(.headline)
+                .foregroundStyle(.primary)
             Text("Developer plan: US$12/month or US$99/year for 3 Macs + CI.")
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.primary)
             Button("Continue") {}
                 .frame(minWidth: 140, minHeight: brokenLayout ? 32 : 44)
                 .buttonStyle(.borderedProminent)

@@ -9,7 +9,7 @@ Runnable **SwiftUI**, **Headless AppKit (`NSViewController`)**, and **Web DOM** 
 | Surface | Path | Seeded Defect Caught (`exit 1`) | Fixed State (`exit 0`) |
 | :--- | :--- | :--- | :--- |
 | **SwiftUI Paywall Sheet** | [`swiftui-paywall/`](swiftui-paywall/PaywallScenarios.swift) | `sibling-overlap` (`2.8pt` button overlap) & `tap-target` (`36x32pt`) | `PASS` (`44pt` vertical spacing & hit targets) |
-| **Headless AppKit Settings** | [`appkit-settings/`](appkit-settings/SettingsViewController.swift) | `low-contrast` (`2.2:1` caption) & `truncation` | `PASS` (`4.8:1` contrast & wrapping label) |
+| **Headless AppKit Settings** | [`appkit-settings/`](appkit-settings/SettingsViewController.swift) | `low-contrast` (`2.2:1` caption) & `truncation` | `PASS` (`>= 12:1` `.labelColor` contrast & wrapping label) |
 | **Web Pricing & Drawer** | [`web-landing/`](web-landing/index.html) | `sibling-overlap`, `content-overlap` & `tap-target` (`10x10pt` in [`bug.html`](web-landing/bug.html)) | `PASS` (`min-height: 44px`, `hidden` closed drawer) |
 
 ## Quickstart

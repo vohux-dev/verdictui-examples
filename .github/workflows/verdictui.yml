@@ -17,16 +17,41 @@ jobs:
 
       - name: Start Local Static Fixture Server
         run: |
-          python3 -m http.server 4173 --bind 127.0.0.1 --directory web-landing >/tmp/web-landing.log 2>&1 &
-          for i in $(seq 1 20); do
-            curl -fsS http://127.0.0.1:4173/index.html >/dev/null && break
+          python3 - <<'PY' >/tmp/web-landing.log 2>&1 &
+          import functools
+          import http.server
+          import socketserver
+
+          class FastHTTPServer(socketserver.ThreadingMixIn, http.server.HTTPServer):
+              daemon_threads = True
+              allow_reuse_address = True
+              def server_bind(self):
+                  socketserver.TCPServer.server_bind(self)
+                  self.server_name = "127.0.0.1"
+                  self.server_port = self.server_address[1]
+
+          handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory="web-landing")
+          FastHTTPServer(("127.0.0.1", 4173), handler).serve_forever()
+          PY
+          ready=0
+          for i in $(seq 1 50); do
+            if curl -fsS http://127.0.0.1:4173/index.html >/dev/null 2>&1; then
+              ready=1
+              break
+            fi
             sleep 0.2
           done
+          if [ "$ready" -ne 1 ]; then
+            echo "::error::Local fixture server on 127.0.0.1:4173 failed to start"
+            cat /tmp/web-landing.log || true
+            exit 1
+          fi
 
       - name: Verify Declared Surfaces with VerdictUI
         uses: vohux-dev/verdictui-action@v1
         with:
           licence-key: ${{ secrets.VERDICTUI_LICENSE_KEY }}
+          auto-trial: ${{ secrets.VERDICTUI_LICENSE_KEY == '' && 'true' || 'false' }}
           args: check
           post-pr-comment: 'true'
           comment-title: 'VerdictUI Showcase Verification'
