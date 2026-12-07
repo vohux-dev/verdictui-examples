@@ -37,9 +37,16 @@ public final class SettingsPanelViewController: NSViewController {
         if brokenContrast {
             caption.lineBreakMode = .byTruncatingTail
         }
+        let brokenCaptionColor = NSColor(name: nil) { appearance in
+            let match = appearance.bestMatch(from: [.darkAqua, .aqua])
+            if match == .darkAqua {
+                return NSColor(srgbRed: 0.28, green: 0.28, blue: 0.30, alpha: 1.0) // ~1.5:1 on dark window
+            }
+            return NSColor(srgbRed: 0.68, green: 0.68, blue: 0.72, alpha: 1.0) // ~1.9:1 on light window
+        }
         caption.font = .systemFont(ofSize: 12)
         caption.textColor = brokenContrast
-            ? NSColor(srgbRed: 0.68, green: 0.68, blue: 0.72, alpha: 1.0) // ~1.9:1 contrast (low-contrast)
+            ? brokenCaptionColor
             : .labelColor // >= 12:1 WCAG AAA contrast in both Light & Dark appearances (PASS)
         caption.frame = NSRect(x: 20, y: 68, width: brokenContrast ? 240 : 380, height: brokenContrast ? 18 : 48)
 
