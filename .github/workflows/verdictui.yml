@@ -8,6 +8,7 @@ on:
 permissions:
   contents: read
   pull-requests: write
+  security-events: write
 
 jobs:
   verdictui:
@@ -48,10 +49,19 @@ jobs:
           fi
 
       - name: Verify Declared Surfaces with VerdictUI
+        id: ui
         uses: vohux-dev/verdictui-action@v1
         with:
           licence-key: ${{ secrets.VERDICTUI_LICENSE_KEY }}
           auto-trial: ${{ secrets.VERDICTUI_LICENSE_KEY == '' && 'true' || 'false' }}
           args: check
+          sarif-file: verdictui.sarif
+          junit-file: verdictui-junit.xml
           post-pr-comment: 'true'
           comment-title: 'VerdictUI Showcase Verification'
+
+      - name: Upload VerdictUI SARIF to GitHub Code Scanning
+        if: always() && hashFiles('verdictui.sarif') != ''
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: verdictui.sarif

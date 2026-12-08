@@ -14,11 +14,11 @@ Runnable **SwiftUI**, **Headless AppKit (`NSViewController`)**, and **Web DOM** 
 
 ## Quickstart
 
-1. Install VerdictUI (`v1.4.2+`) from [vohux.com/verdictui](https://vohux.com/verdictui) and start your 15-day free trial (`verdictui licence trial` or `verdictui licence activate -`).
+1. Install VerdictUI (`v1.4.3+`, unified notarized DMG + 3-step Setup Wizard) from [vohux.com/verdictui](https://vohux.com/verdictui) and start your 15-day free trial (`verdictui licence trial` or inside the desktop Setup Wizard).
 2. Serve `web-landing/` locally and run declared project checks (`exit 0` `PASS`):
    ```bash
    python3 -m http.server 4173 --bind 127.0.0.1 --directory web-landing &
    verdictui check --pretty
    ```
 3. Run `verdictui web verify "file://$PWD/web-landing/bug.html" --pretty` to inspect the deterministic `FAIL` (`exit 1`) findings (`tap-target`, `sibling-overlap`, `content-overlap`).
-4. See [`.github/workflows/verdictui.yml`](.github/workflows/verdictui.yml) for sticky PR comment integration (`post-pr-comment: 'true'`).
+4. See [`.github/workflows/verdictui.yml`](.github/workflows/verdictui.yml) for `vohux-dev/verdictui-action@v1` with `sarif-file: verdictui.sarif`, `junit-file: verdictui-junit.xml`, `github/codeql-action/upload-sarif@v3` (GitHub Security tab integration), `auto-trial: 'true'`, and sticky PR verdict comments (`post-pr-comment: 'true'`).
