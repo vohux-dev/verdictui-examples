@@ -22,9 +22,21 @@ Runnable **SwiftUI**, **Headless AppKit (`NSViewController`)**, **iOS / visionOS
    verdictui check --pretty
    ```
 3. Run `verdictui web verify "file://$PWD/web-landing/bug.html" --pretty` to inspect the deterministic `FAIL` (`exit 1`) findings (`tap-target`, `sibling-overlap`, `content-overlap`).
-4. On any Mac with a booted iOS or visionOS simulator, list and verify the simulator framebuffer + Vision OCR + WCAG AA contrast tree directly:
+4. Run the deterministic **4-Viewport Light/Dark Matrix** (`desktop-light` 1440×900, `desktop-dark` 1440×900, `tablet-light` 834×1112, `mobile-dark` 390×844) across Web, SwiftUI, and AppKit targets:
+   ```bash
+   verdictui check --matrix --sarif-out verdictui.sarif --junit-out verdictui-junit.xml
+   ```
+5. On any Mac with a booted iOS or visionOS simulator, list and verify the simulator framebuffer + Vision OCR + WCAG AA contrast tree directly:
    ```bash
    verdictui simulator list --pretty
    verdictui simulator verify --device booted --pretty
    ```
-5. See [`.github/workflows/verdictui.yml`](.github/workflows/verdictui.yml) for `vohux-dev/verdictui-action@v1` (`v1.4.0+`) with inline GitHub diff annotations (`annotate: 'true'`), `sarif-file: verdictui.sarif`, `junit-file: verdictui-junit.xml`, `github/codeql-action/upload-sarif@v3` (GitHub Security tab integration), `auto-trial: 'true'`, and sticky PR verdict comments (`post-pr-comment: 'true'`).
+6. See [`.github/workflows/verdictui.yml`](.github/workflows/verdictui.yml) for `vohux-dev/verdictui-action@v1` (`v1.4.0+`) with inline GitHub diff annotations (`annotate: 'true'`), `matrix: 'four-viewport'`, `badge-file: .verdictui/badge.svg`, `sarif-file: verdictui.sarif`, `junit-file: verdictui-junit.xml`, `github/codeql-action/upload-sarif@v3` (GitHub Security tab integration), `auto-trial: 'true'`, and sticky PR verdict comments (`post-pr-comment: 'true'`).
+
+## Add the `Verified by VerdictUI` Badge to Your Repository
+
+Copy and paste into any adopting repository's `README.md` or pull request template:
+
+```markdown
+[![Verified by VerdictUI](https://img.shields.io/badge/Verified_by-VerdictUI-C9A84C?style=flat-square)](https://vohux.com/verdictui)
+```
