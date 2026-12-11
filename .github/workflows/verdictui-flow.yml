@@ -1,0 +1,42 @@
+name: VerdictUI Flow & Reduced-Motion Showcase
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  verdictui-flow:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Start Local Static Fixture Server
+        run: |
+          python3 - <<'PY' >/tmp/web-landing-flow.log 2>&1 &
+          import functools
+          import http.server
+          import socketserver
+
+          class FastHTTPServer(socketserver.ThreadingMixIn, http.server.HTTPServer):
+              daemon_threads = True
+              allow_reuse_address = True
+
+          handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory="web-landing")
+          FastHTTPServer(("127.0.0.1", 4173), handler).serve_forever()
+          PY
+
+      - name: Run Declarative Flow Spec with Reduced-Motion Verification
+        id: flow
+        uses: vohux-dev/verdictui-action@v1
+        with:
+          licence-key: ${{ secrets.VERDICTUI_LICENSE_KEY }}
+          auto-trial: ${{ secrets.VERDICTUI_LICENSE_KEY == '' && 'true' || 'false' }}
+          flow-file: .verdictui/flows/web-landing-flow.json
+          format: agent-brief
+          post-pr-comment: 'true'
+          comment-title: 'VerdictUI Flow & Reduced-Motion Verification'
