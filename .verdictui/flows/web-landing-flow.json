@@ -1,0 +1,17 @@
+{
+  "name": "web-landing-reduced-motion-flow",
+  "url": "http://127.0.0.1:4173/index.html",
+  "steps": [
+    {
+      "action": "open",
+      "url": "http://127.0.0.1:4173/index.html"
+    },
+    {
+      "action": "verify",
+      "expectText": "VerdictUI Pricing Grid"
+    },
+    {
+      "action": "diff"
+    }
+  ]
+}
