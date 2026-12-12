@@ -55,6 +55,7 @@ jobs:
           licence-key: ${{ secrets.VERDICTUI_LICENSE_KEY }}
           auto-trial: ${{ secrets.VERDICTUI_LICENSE_KEY == '' && 'true' || 'false' }}
           args: check
+          matrix: reduced-motion
           sarif-file: verdictui.sarif
           junit-file: verdictui-junit.xml
           post-pr-comment: 'true'
