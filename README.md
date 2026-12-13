@@ -15,16 +15,16 @@ Runnable **SwiftUI**, **Headless AppKit (`NSViewController`)**, **iOS / visionOS
 
 ## Quickstart
 
-1. Install VerdictUI (`v1.4.4+`, unified notarized DMG + 3-step Setup Wizard) from [vohux.com/verdictui](https://vohux.com/verdictui) and start your 15-day free trial (inside the desktop Setup Wizard or via `verdictui licence trial`).
-2. Serve `web-landing/` locally and run declared project checks (`exit 0` `PASS`):
+1. Install VerdictUI (`v2.1.0+`, unified notarized DMG + 3-step Setup Wizard) from [vohux.com/verdictui](https://vohux.com/verdictui) and start your 15-day free trial (inside the desktop Setup Wizard or via `verdictui licence trial`).
+2. Scaffold `.verdictui/checks.json` automatically with `verdictui init --ci` (supports SwiftUI, AppKit, Qt/Electron/Tauri/Flutter `desktop`, Python/CLI `command_output`, and `package.json` `scripts.dev` `startCommand`/`readyUrl`), or serve `web-landing/` locally and run declared project checks (`exit 0` `PASS`):
    ```bash
    python3 -m http.server 4173 --bind 127.0.0.1 --directory web-landing &
    verdictui check --pretty
    ```
 3. Run `verdictui web verify "file://$PWD/web-landing/bug.html" --pretty` to inspect the deterministic `FAIL` (`exit 1`) findings (`tap-target`, `sibling-overlap`, `content-overlap`).
-4. Run the deterministic **4-Viewport Light/Dark Matrix** (`desktop-light` 1440×900, `desktop-dark` 1440×900, `tablet-light` 834×1112, `mobile-dark` 390×844) across Web, SwiftUI, and AppKit targets:
+4. Run the deterministic **4-Viewport Light/Dark Matrix** (`desktop-light` 1440×900, `desktop-dark` 1440×900, `tablet-light` 834×1112, `mobile-dark` 390×844) or `reduced-motion` preset across Web, SwiftUI, and AppKit targets:
    ```bash
-   verdictui check --matrix --sarif-out verdictui.sarif --junit-out verdictui-junit.xml
+   verdictui check --matrix --matrix-preset reduced-motion --sarif-out verdictui.sarif --junit-out verdictui-junit.xml
    ```
 5. On any Mac with a booted iOS or visionOS simulator, list and verify the simulator framebuffer + Vision OCR + WCAG AA contrast tree directly:
    ```bash
